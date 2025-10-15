@@ -2,7 +2,10 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
-import Header from '../components/Header'
+import Box from '@mui/material/Box'
+import CssBaseline from '@mui/material/CssBaseline'
+
+import Sidebar from '../components/Sidebar'
 
 import appCss from '../styles.css?url'
 
@@ -16,14 +19,9 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      {
-        name: 'viewport',
-        content: 'initial-scale=1, width=device-width'
-      },
-      {
-        title: 'FunPOS',
-      },
     ],
+    // The title is managed directly here
+    title: 'FunPOS',
     links: [
       {
         rel: 'stylesheet',
@@ -42,19 +40,27 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <Header />
-        {children}
-        <TanStackDevtools
-          config={{
-            position: 'bottom-right',
-          }}
-          plugins={[
-            {
+        {/* CssBaseline kickstarts an elegant, consistent, and simple baseline to build upon. */}
+        <CssBaseline />
+        <Box sx={{ display: 'flex' }}>
+          <Sidebar />
+          <Box
+            component="main"
+            sx={{ flexGrow: 1, bgcolor: 'background.default', p: 3 }}
+          >
+            {/* You can add a header/app bar here if you like */}
+            {children}
+          </Box>
+        </Box>
+        {import.meta.env.DEV && (
+          <TanStackDevtools
+            config={{ position: 'bottom-right' }}
+            plugins={[{
               name: 'Tanstack Router',
               render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+            }]}
+          />
+        )}
         <Scripts />
       </body>
     </html>
